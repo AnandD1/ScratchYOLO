@@ -61,7 +61,8 @@ def deduplicate_boxes(detections: List[Dict], iou_threshold: float = 0.5) -> Lis
         keep.append(current)
         # Remove overlapping boxes
         sorted_dets = [
-            det for det in sorted_dets
+            det
+            for det in sorted_dets
             if calculate_iou(current["bbox"], det["bbox"]) < iou_threshold
         ]
 

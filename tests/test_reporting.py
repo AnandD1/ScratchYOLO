@@ -36,11 +36,29 @@ class TestReportJSON:
     def test_report_with_detections(self):
         """Test report structure with actual detections."""
         detections = [
-            {"id": 1, "bbox": [0, 0, 100, 100], "confidence": 0.9, "class": "scratch", "area": 10000},
-            {"id": 2, "bbox": [10, 10, 110, 110], "confidence": 0.8, "class": "scratch", "area": 10000},
+            {
+                "id": 1,
+                "bbox": [0, 0, 100, 100],
+                "confidence": 0.9,
+                "class": "scratch",
+                "area": 10000,
+            },
+            {
+                "id": 2,
+                "bbox": [10, 10, 110, 110],
+                "confidence": 0.8,
+                "class": "scratch",
+                "area": 10000,
+            },
         ]
         unique_detections = [
-            {"id": 1, "bbox": [0, 0, 100, 100], "confidence": 0.9, "class": "scratch", "area": 10000},
+            {
+                "id": 1,
+                "bbox": [0, 0, 100, 100],
+                "confidence": 0.9,
+                "class": "scratch",
+                "area": 10000,
+            },
         ]
 
         report = create_report(detections, unique_detections, 0.3, 0.5)
@@ -82,8 +100,20 @@ class TestReportJSON:
     def test_report_multiple_classes(self):
         """Test report with multiple detection classes."""
         unique_detections = [
-            {"id": 1, "bbox": [0, 0, 100, 100], "confidence": 0.9, "class": "scratch", "area": 10000},
-            {"id": 2, "bbox": [200, 200, 300, 300], "confidence": 0.85, "class": "dent", "area": 10000},
+            {
+                "id": 1,
+                "bbox": [0, 0, 100, 100],
+                "confidence": 0.9,
+                "class": "scratch",
+                "area": 10000,
+            },
+            {
+                "id": 2,
+                "bbox": [200, 200, 300, 300],
+                "confidence": 0.85,
+                "class": "dent",
+                "area": 10000,
+            },
         ]
 
         report = create_report(unique_detections, unique_detections, 0.25, 0.45)
@@ -98,7 +128,13 @@ class TestReportJSON:
         import json
 
         unique_detections = [
-            {"id": 1, "bbox": [0, 0, 100, 100], "confidence": 0.9, "class": "scratch", "area": 10000},
+            {
+                "id": 1,
+                "bbox": [0, 0, 100, 100],
+                "confidence": 0.9,
+                "class": "scratch",
+                "area": 10000,
+            },
         ]
 
         report = create_report(unique_detections, unique_detections, 0.25, 0.45)
@@ -114,7 +150,13 @@ class TestReportJSON:
     def test_report_nested_structure(self):
         """Test proper nesting of report structure."""
         unique_detections = [
-            {"id": 1, "bbox": [0, 0, 100, 100], "confidence": 0.9, "class": "scratch", "area": 10000},
+            {
+                "id": 1,
+                "bbox": [0, 0, 100, 100],
+                "confidence": 0.9,
+                "class": "scratch",
+                "area": 10000,
+            },
         ]
 
         report = create_report(unique_detections, unique_detections, 0.25, 0.45)
@@ -128,7 +170,13 @@ class TestReportJSON:
     def test_report_field_types(self):
         """Test that report fields have correct types."""
         unique_detections = [
-            {"id": 1, "bbox": [0, 0, 100, 100], "confidence": 0.9, "class": "scratch", "area": 10000},
+            {
+                "id": 1,
+                "bbox": [0, 0, 100, 100],
+                "confidence": 0.9,
+                "class": "scratch",
+                "area": 10000,
+            },
         ]
 
         report = create_report(unique_detections, unique_detections, 0.25, 0.45)
@@ -142,8 +190,13 @@ class TestReportJSON:
     def test_report_with_high_detection_count(self):
         """Test report with many detections."""
         unique_detections = [
-            {"id": i, "bbox": [i*10, i*10, i*10+100, i*10+100],
-             "confidence": 0.5 + i*0.01, "class": "scratch", "area": 10000}
+            {
+                "id": i,
+                "bbox": [i * 10, i * 10, i * 10 + 100, i * 10 + 100],
+                "confidence": 0.5 + i * 0.01,
+                "class": "scratch",
+                "area": 10000,
+            }
             for i in range(50)
         ]
 
@@ -155,9 +208,27 @@ class TestReportJSON:
     def test_report_detection_ordering(self):
         """Test that detection order is preserved in report."""
         unique_detections = [
-            {"id": 3, "bbox": [0, 0, 100, 100], "confidence": 0.7, "class": "scratch", "area": 10000},
-            {"id": 1, "bbox": [100, 100, 200, 200], "confidence": 0.9, "class": "scratch", "area": 10000},
-            {"id": 2, "bbox": [200, 200, 300, 300], "confidence": 0.8, "class": "scratch", "area": 10000},
+            {
+                "id": 3,
+                "bbox": [0, 0, 100, 100],
+                "confidence": 0.7,
+                "class": "scratch",
+                "area": 10000,
+            },
+            {
+                "id": 1,
+                "bbox": [100, 100, 200, 200],
+                "confidence": 0.9,
+                "class": "scratch",
+                "area": 10000,
+            },
+            {
+                "id": 2,
+                "bbox": [200, 200, 300, 300],
+                "confidence": 0.8,
+                "class": "scratch",
+                "area": 10000,
+            },
         ]
 
         report = create_report(unique_detections, unique_detections, 0.25, 0.45)

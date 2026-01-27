@@ -26,7 +26,8 @@ if __name__ == "__main__":
     print("Redirecting to new app...")
     print("=" * 70)
     print()
-    
+
     # Import the new app
     from app.streamlit_app import main
+
     main()

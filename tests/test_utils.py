@@ -18,11 +18,13 @@ from src.utils import check_gpu, image_to_bytes, load_model_cached
 class TestCheckGPU:
     """Test cases for GPU availability checking."""
 
-    @patch('src.utils.torch.cuda.is_available')
-    @patch('src.utils.torch.cuda.get_device_name')
-    @patch('src.utils.torch.cuda.device_count')
-    @patch('src.utils.torch.version')
-    def test_check_gpu_available(self, mock_version, mock_device_count, mock_device_name, mock_cuda_available):
+    @patch("src.utils.torch.cuda.is_available")
+    @patch("src.utils.torch.cuda.get_device_name")
+    @patch("src.utils.torch.cuda.device_count")
+    @patch("src.utils.torch.version")
+    def test_check_gpu_available(
+        self, mock_version, mock_device_count, mock_device_name, mock_cuda_available
+    ):
         """Test GPU check when GPU is available."""
         mock_cuda_available.return_value = True
         mock_device_count.return_value = 1
@@ -30,7 +32,7 @@ class TestCheckGPU:
         mock_version.cuda = "11.8"
 
         # Mock torch.__version__
-        with patch('src.utils.torch.__version__', "2.0.0"):
+        with patch("src.utils.torch.__version__", "2.0.0"):
             gpu_available, msg, gpu_info = check_gpu()
 
         assert gpu_available is True
@@ -41,12 +43,12 @@ class TestCheckGPU:
         assert gpu_info["cuda_version"] == "11.8"
         assert gpu_info["device_count"] == 1
 
-    @patch('src.utils.torch.cuda.is_available')
+    @patch("src.utils.torch.cuda.is_available")
     def test_check_gpu_not_available(self, mock_cuda_available):
         """Test GPU check when GPU is not available."""
         mock_cuda_available.return_value = False
 
-        with patch('src.utils.torch.__version__', "2.0.0"):
+        with patch("src.utils.torch.__version__", "2.0.0"):
             gpu_available, msg, gpu_info = check_gpu()
 
         assert gpu_available is False
@@ -57,40 +59,40 @@ class TestCheckGPU:
         assert gpu_info["cuda_version"] is None
         assert gpu_info["device_count"] == 0
 
-    @patch('src.utils.torch.cuda.is_available')
-    @patch('src.utils.torch.cuda.get_device_name')
+    @patch("src.utils.torch.cuda.is_available")
+    @patch("src.utils.torch.cuda.get_device_name")
     def test_check_gpu_error_reading_device(self, mock_device_name, mock_cuda_available):
         """Test GPU check when CUDA is available but device name can't be read."""
         mock_cuda_available.return_value = True
         mock_device_name.side_effect = RuntimeError("CUDA error")
 
-        with patch('src.utils.torch.__version__', "2.0.0"):
+        with patch("src.utils.torch.__version__", "2.0.0"):
             gpu_available, msg, gpu_info = check_gpu()
 
         assert gpu_available is False
         assert "error reading device name" in msg
         assert gpu_info["cuda_available"] is True
 
-    @patch('src.utils.torch.cuda.is_available')
-    @patch('src.utils.torch.cuda.device_count')
+    @patch("src.utils.torch.cuda.is_available")
+    @patch("src.utils.torch.cuda.device_count")
     def test_check_gpu_multiple_devices(self, mock_device_count, mock_cuda_available):
         """Test GPU check with multiple GPU devices."""
         mock_cuda_available.return_value = True
         mock_device_count.return_value = 4
 
-        with patch('src.utils.torch.cuda.get_device_name', return_value="NVIDIA A100"):
-            with patch('src.utils.torch.version.cuda', "12.0"):
-                with patch('src.utils.torch.__version__', "2.1.0"):
+        with patch("src.utils.torch.cuda.get_device_name", return_value="NVIDIA A100"):
+            with patch("src.utils.torch.version.cuda", "12.0"):
+                with patch("src.utils.torch.__version__", "2.1.0"):
                     gpu_available, msg, gpu_info = check_gpu()
 
         assert gpu_info["device_count"] == 4
 
-    @patch('src.utils.torch.cuda.is_available')
+    @patch("src.utils.torch.cuda.is_available")
     def test_check_gpu_returns_pytorch_version(self, mock_cuda_available):
         """Test that GPU check returns PyTorch version."""
         mock_cuda_available.return_value = False
 
-        with patch('src.utils.torch.__version__', "2.0.1"):
+        with patch("src.utils.torch.__version__", "2.0.1"):
             gpu_available, msg, gpu_info = check_gpu()
 
         assert gpu_info["pytorch_version"] == "2.0.1"
@@ -108,8 +110,8 @@ class TestLoadModelCached:
         assert "Model file not found" in str(exc_info.value)
         assert "nonexistent_model.pt" in str(exc_info.value)
 
-    @patch('src.utils.Path.exists')
-    @patch('src.utils.YOLO')
+    @patch("src.utils.Path.exists")
+    @patch("src.utils.YOLO")
     def test_load_model_success(self, mock_yolo, mock_exists):
         """Test successful model loading."""
         mock_exists.return_value = True
@@ -121,8 +123,8 @@ class TestLoadModelCached:
         assert result == mock_model
         mock_yolo.assert_called_once_with("test_model.pt")
 
-    @patch('src.utils.Path.exists')
-    @patch('src.utils.YOLO')
+    @patch("src.utils.Path.exists")
+    @patch("src.utils.YOLO")
     def test_load_model_with_absolute_path(self, mock_yolo, mock_exists):
         """Test loading model with absolute path."""
         mock_exists.return_value = True
@@ -134,8 +136,8 @@ class TestLoadModelCached:
 
         assert result == mock_model
 
-    @patch('src.utils.Path.exists')
-    @patch('src.utils.YOLO')
+    @patch("src.utils.Path.exists")
+    @patch("src.utils.YOLO")
     def test_load_model_caching(self, mock_yolo, mock_exists):
         """Test that model loading uses caching (function is decorated with @st.cache_resource)."""
         # Note: This test verifies that the function exists and is callable
@@ -145,7 +147,7 @@ class TestLoadModelCached:
         mock_yolo.return_value = mock_model
 
         # Check that the function has the cache wrapper
-        assert hasattr(load_model_cached, '__wrapped__')
+        assert hasattr(load_model_cached, "__wrapped__")
 
 
 class TestImageToBytes:
@@ -160,7 +162,7 @@ class TestImageToBytes:
         assert isinstance(result, bytes)
         assert len(result) > 0
         # PNG signature
-        assert result[:8] == b'\x89PNG\r\n\x1a\n'
+        assert result[:8] == b"\x89PNG\r\n\x1a\n"
 
     def test_image_to_bytes_jpeg(self):
         """Test converting image to JPEG bytes."""
@@ -171,7 +173,7 @@ class TestImageToBytes:
         assert isinstance(result, bytes)
         assert len(result) > 0
         # JPEG signature
-        assert result[:2] == b'\xff\xd8'
+        assert result[:2] == b"\xff\xd8"
 
     def test_image_to_bytes_with_content(self):
         """Test converting image with content to bytes."""
@@ -195,13 +197,14 @@ class TestImageToBytes:
 
         # Load back and verify it's correct
         from PIL import Image
+
         img_pil = Image.open(BytesIO(result))
         img_array = np.array(img_pil)
 
         # The red rectangle should be [255, 0, 0] in RGB
         assert img_array[50, 50, 0] == 255  # Red channel
-        assert img_array[50, 50, 1] == 0    # Green channel
-        assert img_array[50, 50, 2] == 0    # Blue channel
+        assert img_array[50, 50, 1] == 0  # Green channel
+        assert img_array[50, 50, 2] == 0  # Blue channel
 
     def test_image_to_bytes_different_sizes(self):
         """Test converting images of different sizes."""
@@ -222,7 +225,7 @@ class TestImageToBytes:
         result = image_to_bytes(image)
 
         # Should be PNG by default
-        assert result[:8] == b'\x89PNG\r\n\x1a\n'
+        assert result[:8] == b"\x89PNG\r\n\x1a\n"
 
     def test_image_to_bytes_grayscale(self):
         """Test converting grayscale image to bytes."""

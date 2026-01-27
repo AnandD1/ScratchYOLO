@@ -125,8 +125,12 @@ def create_detections_table(detections: List[Dict]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def create_report(detections: List[Dict], unique_detections: List[Dict],
-                  conf_threshold: float, iou_threshold: float) -> Dict:
+def create_report(
+    detections: List[Dict],
+    unique_detections: List[Dict],
+    conf_threshold: float,
+    iou_threshold: float,
+) -> Dict:
     """Create a comprehensive JSON report.
 
     Args:

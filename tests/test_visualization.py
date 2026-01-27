@@ -28,13 +28,7 @@ class TestDrawAnnotations:
     def test_draw_annotations_single_detection(self):
         """Test drawing with single detection."""
         image = np.zeros((480, 640, 3), dtype=np.uint8)
-        detections = [
-            {
-                "bbox": [100, 100, 200, 200],
-                "confidence": 0.85,
-                "class": "scratch"
-            }
-        ]
+        detections = [{"bbox": [100, 100, 200, 200], "confidence": 0.85, "class": "scratch"}]
 
         result = draw_annotations(image, detections)
 
@@ -62,9 +56,7 @@ class TestDrawAnnotations:
     def test_draw_annotations_high_confidence_color(self):
         """Test that high confidence detections use accent color."""
         image = np.ones((480, 640, 3), dtype=np.uint8) * 50  # Gray background
-        detections = [
-            {"bbox": [100, 100, 200, 200], "confidence": 0.95, "class": "scratch"}
-        ]
+        detections = [{"bbox": [100, 100, 200, 200], "confidence": 0.95, "class": "scratch"}]
 
         result = draw_annotations(image, detections)
 
@@ -74,9 +66,7 @@ class TestDrawAnnotations:
     def test_draw_annotations_low_confidence_color(self):
         """Test that low confidence detections use default color."""
         image = np.ones((480, 640, 3), dtype=np.uint8) * 50  # Gray background
-        detections = [
-            {"bbox": [100, 100, 200, 200], "confidence": 0.45, "class": "scratch"}
-        ]
+        detections = [{"bbox": [100, 100, 200, 200], "confidence": 0.45, "class": "scratch"}]
 
         result = draw_annotations(image, detections)
 
@@ -87,9 +77,7 @@ class TestDrawAnnotations:
         """Test that original image is not modified."""
         image = np.zeros((480, 640, 3), dtype=np.uint8)
         original_copy = image.copy()
-        detections = [
-            {"bbox": [100, 100, 200, 200], "confidence": 0.85, "class": "scratch"}
-        ]
+        detections = [{"bbox": [100, 100, 200, 200], "confidence": 0.85, "class": "scratch"}]
 
         result = draw_annotations(image, detections)
 
@@ -104,9 +92,7 @@ class TestDrawAnnotations:
 
         for h, w in sizes:
             image = np.zeros((h, w, 3), dtype=np.uint8)
-            detections = [
-                {"bbox": [10, 10, 50, 50], "confidence": 0.8, "class": "scratch"}
-            ]
+            detections = [{"bbox": [10, 10, 50, 50], "confidence": 0.8, "class": "scratch"}]
 
             result = draw_annotations(image, detections)
             assert result.shape == (h, w, 3)
@@ -137,9 +123,7 @@ class TestDrawAnnotations:
     def test_draw_annotations_label_text_format(self):
         """Test that label text is drawn (visual inspection would be needed)."""
         image = np.ones((480, 640, 3), dtype=np.uint8) * 100
-        detections = [
-            {"bbox": [100, 100, 200, 200], "confidence": 0.8567, "class": "scratch"}
-        ]
+        detections = [{"bbox": [100, 100, 200, 200], "confidence": 0.8567, "class": "scratch"}]
 
         result = draw_annotations(image, detections)
 
@@ -176,7 +160,11 @@ class TestDrawAnnotations:
         """Test drawing with large bounding boxes."""
         image = np.zeros((480, 640, 3), dtype=np.uint8)
         detections = [
-            {"bbox": [10, 10, 630, 470], "confidence": 0.85, "class": "scratch"}  # Nearly full image
+            {
+                "bbox": [10, 10, 630, 470],
+                "confidence": 0.85,
+                "class": "scratch",
+            }  # Nearly full image
         ]
 
         result = draw_annotations(image, detections)
@@ -198,9 +186,7 @@ class TestDrawAnnotations:
     def test_draw_annotations_returns_bgr(self):
         """Test that output is in BGR format (same as input)."""
         image = np.zeros((480, 640, 3), dtype=np.uint8)
-        detections = [
-            {"bbox": [100, 100, 200, 200], "confidence": 0.85, "class": "scratch"}
-        ]
+        detections = [{"bbox": [100, 100, 200, 200], "confidence": 0.85, "class": "scratch"}]
 
         result = draw_annotations(image, detections)
 

@@ -10,10 +10,14 @@ if __name__ == "__main__":
     import pytest
 
     # Run tests with coverage
-    sys.exit(pytest.main([
-        "tests",
-        "-v",
-        "--cov=src",
-        "--cov-report=term-missing",
-        "--cov-report=html",
-    ]))
+    sys.exit(
+        pytest.main(
+            [
+                "tests",
+                "-v",
+                "--cov=src",
+                "--cov-report=term-missing",
+                "--cov-report=html",
+            ]
+        )
+    )

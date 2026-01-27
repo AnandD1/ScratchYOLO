@@ -32,7 +32,7 @@ class TestCreateDetectionsTable:
                 "class": "scratch",
                 "confidence": 0.85,
                 "bbox": [10.5, 20.5, 110.5, 120.5],
-                "area": 10000.0
+                "area": 10000.0,
             }
         ]
 
@@ -57,7 +57,7 @@ class TestCreateDetectionsTable:
                 "class": "scratch",
                 "confidence": 0.85,
                 "bbox": [10, 20, 110, 120],
-                "area": 10000
+                "area": 10000,
             }
         ]
 
@@ -74,7 +74,7 @@ class TestCreateDetectionsTable:
                 "class": "scratch",
                 "confidence": 0.8567,
                 "bbox": [100.5, 200.7, 300.2, 400.9],
-                "area": 40123.45
+                "area": 40123.45,
             }
         ]
 
@@ -92,9 +92,27 @@ class TestCreateDetectionsTable:
     def test_create_table_multiple_detections(self):
         """Test creating table with multiple detections."""
         detections = [
-            {"id": 1, "class": "scratch", "confidence": 0.9, "bbox": [10, 20, 110, 120], "area": 10000},
-            {"id": 2, "class": "dent", "confidence": 0.85, "bbox": [200, 300, 250, 350], "area": 2500},
-            {"id": 3, "class": "crack", "confidence": 0.75, "bbox": [400, 500, 600, 700], "area": 40000},
+            {
+                "id": 1,
+                "class": "scratch",
+                "confidence": 0.9,
+                "bbox": [10, 20, 110, 120],
+                "area": 10000,
+            },
+            {
+                "id": 2,
+                "class": "dent",
+                "confidence": 0.85,
+                "bbox": [200, 300, 250, 350],
+                "area": 2500,
+            },
+            {
+                "id": 3,
+                "class": "crack",
+                "confidence": 0.75,
+                "bbox": [400, 500, 600, 700],
+                "area": 40000,
+            },
         ]
 
         df = create_detections_table(detections)
@@ -107,9 +125,27 @@ class TestCreateDetectionsTable:
     def test_create_table_confidence_formatting(self):
         """Test that confidence is formatted as percentage."""
         detections = [
-            {"id": 1, "class": "scratch", "confidence": 0.5, "bbox": [0, 0, 100, 100], "area": 10000},
-            {"id": 2, "class": "scratch", "confidence": 0.999, "bbox": [0, 0, 100, 100], "area": 10000},
-            {"id": 3, "class": "scratch", "confidence": 0.123, "bbox": [0, 0, 100, 100], "area": 10000},
+            {
+                "id": 1,
+                "class": "scratch",
+                "confidence": 0.5,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
+            {
+                "id": 2,
+                "class": "scratch",
+                "confidence": 0.999,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
+            {
+                "id": 3,
+                "class": "scratch",
+                "confidence": 0.123,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
         ]
 
         df = create_detections_table(detections)
@@ -121,7 +157,13 @@ class TestCreateDetectionsTable:
     def test_create_table_coordinate_rounding(self):
         """Test that coordinates are rounded to integers."""
         detections = [
-            {"id": 1, "class": "scratch", "confidence": 0.85, "bbox": [10.1, 20.5, 110.9, 120.4], "area": 10000}
+            {
+                "id": 1,
+                "class": "scratch",
+                "confidence": 0.85,
+                "bbox": [10.1, 20.5, 110.9, 120.4],
+                "area": 10000,
+            }
         ]
 
         df = create_detections_table(detections)
@@ -135,7 +177,13 @@ class TestCreateDetectionsTable:
     def test_create_table_area_formatting(self):
         """Test that area is formatted without decimals."""
         detections = [
-            {"id": 1, "class": "scratch", "confidence": 0.85, "bbox": [0, 0, 100, 100], "area": 10000.789}
+            {
+                "id": 1,
+                "class": "scratch",
+                "confidence": 0.85,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000.789,
+            }
         ]
 
         df = create_detections_table(detections)
@@ -145,7 +193,13 @@ class TestCreateDetectionsTable:
     def test_create_table_preserves_order(self):
         """Test that detection order is preserved."""
         detections = [
-            {"id": 3, "class": "scratch", "confidence": 0.7, "bbox": [0, 0, 100, 100], "area": 10000},
+            {
+                "id": 3,
+                "class": "scratch",
+                "confidence": 0.7,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
             {"id": 1, "class": "dent", "confidence": 0.9, "bbox": [0, 0, 100, 100], "area": 10000},
             {"id": 2, "class": "crack", "confidence": 0.8, "bbox": [0, 0, 100, 100], "area": 10000},
         ]
@@ -160,7 +214,7 @@ class TestCreateDetectionsTable:
 class TestCreateMetricsDashboard:
     """Test cases for creating metrics dashboard."""
 
-    @patch('src.reporting.st')
+    @patch("src.reporting.st")
     def test_dashboard_empty_detections(self, mock_st):
         """Test dashboard with no detections."""
         detections = []
@@ -171,11 +225,17 @@ class TestCreateMetricsDashboard:
         # Should call st.info with "No detections found."
         mock_st.info.assert_called_once_with("No detections found.")
 
-    @patch('src.reporting.st')
+    @patch("src.reporting.st")
     def test_dashboard_single_detection(self, mock_st):
         """Test dashboard with single detection."""
         detections = [
-            {"id": 1, "class": "scratch", "confidence": 0.85, "bbox": [0, 0, 100, 100], "area": 10000}
+            {
+                "id": 1,
+                "class": "scratch",
+                "confidence": 0.85,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            }
         ]
         unique_detections = detections.copy()
 
@@ -192,17 +252,47 @@ class TestCreateMetricsDashboard:
         mock_cols[0].metric.assert_called_once_with("Total detections", 1)
         mock_cols[1].metric.assert_called_once_with("Unique detections", 1)
 
-    @patch('src.reporting.st')
+    @patch("src.reporting.st")
     def test_dashboard_multiple_detections(self, mock_st):
         """Test dashboard with multiple detections."""
         detections = [
-            {"id": 1, "class": "scratch", "confidence": 0.9, "bbox": [0, 0, 100, 100], "area": 10000},
-            {"id": 2, "class": "scratch", "confidence": 0.8, "bbox": [10, 10, 110, 110], "area": 10000},
-            {"id": 3, "class": "dent", "confidence": 0.7, "bbox": [200, 200, 300, 300], "area": 10000},
+            {
+                "id": 1,
+                "class": "scratch",
+                "confidence": 0.9,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
+            {
+                "id": 2,
+                "class": "scratch",
+                "confidence": 0.8,
+                "bbox": [10, 10, 110, 110],
+                "area": 10000,
+            },
+            {
+                "id": 3,
+                "class": "dent",
+                "confidence": 0.7,
+                "bbox": [200, 200, 300, 300],
+                "area": 10000,
+            },
         ]
         unique_detections = [
-            {"id": 1, "class": "scratch", "confidence": 0.9, "bbox": [0, 0, 100, 100], "area": 10000},
-            {"id": 3, "class": "dent", "confidence": 0.7, "bbox": [200, 200, 300, 300], "area": 10000},
+            {
+                "id": 1,
+                "class": "scratch",
+                "confidence": 0.9,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
+            {
+                "id": 3,
+                "class": "dent",
+                "confidence": 0.7,
+                "bbox": [200, 200, 300, 300],
+                "area": 10000,
+            },
         ]
 
         mock_cols = [Mock(), Mock(), Mock(), Mock()]
@@ -214,14 +304,26 @@ class TestCreateMetricsDashboard:
         mock_cols[0].metric.assert_called_once_with("Total detections", 3)
         mock_cols[1].metric.assert_called_once_with("Unique detections", 2)
 
-    @patch('src.reporting.st')
-    @patch('src.reporting.go.Figure')
-    @patch('src.reporting.go.Histogram')
+    @patch("src.reporting.st")
+    @patch("src.reporting.go.Figure")
+    @patch("src.reporting.go.Histogram")
     def test_dashboard_creates_histogram(self, mock_histogram, mock_figure, mock_st):
         """Test that dashboard creates confidence histogram."""
         detections = [
-            {"id": 1, "class": "scratch", "confidence": 0.9, "bbox": [0, 0, 100, 100], "area": 10000},
-            {"id": 2, "class": "scratch", "confidence": 0.8, "bbox": [0, 0, 100, 100], "area": 10000},
+            {
+                "id": 1,
+                "class": "scratch",
+                "confidence": 0.9,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
+            {
+                "id": 2,
+                "class": "scratch",
+                "confidence": 0.8,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
         ]
         unique_detections = detections.copy()
 
@@ -234,13 +336,19 @@ class TestCreateMetricsDashboard:
         mock_histogram.assert_called_once()
         mock_st.plotly_chart.assert_called()
 
-    @patch('src.reporting.st')
-    @patch('src.reporting.go.Figure')
-    @patch('src.reporting.go.Bar')
+    @patch("src.reporting.st")
+    @patch("src.reporting.go.Figure")
+    @patch("src.reporting.go.Bar")
     def test_dashboard_creates_bar_chart_multiple_classes(self, mock_bar, mock_figure, mock_st):
         """Test that dashboard creates bar chart when multiple classes exist."""
         detections = [
-            {"id": 1, "class": "scratch", "confidence": 0.9, "bbox": [0, 0, 100, 100], "area": 10000},
+            {
+                "id": 1,
+                "class": "scratch",
+                "confidence": 0.9,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
             {"id": 2, "class": "dent", "confidence": 0.8, "bbox": [0, 0, 100, 100], "area": 10000},
         ]
         unique_detections = detections.copy()
@@ -253,12 +361,24 @@ class TestCreateMetricsDashboard:
         # Should create bar chart for multiple classes
         mock_bar.assert_called_once()
 
-    @patch('src.reporting.st')
+    @patch("src.reporting.st")
     def test_dashboard_no_bar_chart_single_class(self, mock_st):
         """Test that dashboard doesn't create bar chart for single class."""
         detections = [
-            {"id": 1, "class": "scratch", "confidence": 0.9, "bbox": [0, 0, 100, 100], "area": 10000},
-            {"id": 2, "class": "scratch", "confidence": 0.8, "bbox": [0, 0, 100, 100], "area": 10000},
+            {
+                "id": 1,
+                "class": "scratch",
+                "confidence": 0.9,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
+            {
+                "id": 2,
+                "class": "scratch",
+                "confidence": 0.8,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
         ]
         unique_detections = detections.copy()
 
@@ -270,13 +390,31 @@ class TestCreateMetricsDashboard:
         # plotly_chart should be called only once (for histogram, not bar chart)
         assert mock_st.plotly_chart.call_count == 1
 
-    @patch('src.reporting.st')
+    @patch("src.reporting.st")
     def test_dashboard_confidence_calculations(self, mock_st):
         """Test that dashboard calculates confidence statistics correctly."""
         detections = [
-            {"id": 1, "class": "scratch", "confidence": 0.5, "bbox": [0, 0, 100, 100], "area": 10000},
-            {"id": 2, "class": "scratch", "confidence": 0.7, "bbox": [0, 0, 100, 100], "area": 10000},
-            {"id": 3, "class": "scratch", "confidence": 0.9, "bbox": [0, 0, 100, 100], "area": 10000},
+            {
+                "id": 1,
+                "class": "scratch",
+                "confidence": 0.5,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
+            {
+                "id": 2,
+                "class": "scratch",
+                "confidence": 0.7,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
+            {
+                "id": 3,
+                "class": "scratch",
+                "confidence": 0.9,
+                "bbox": [0, 0, 100, 100],
+                "area": 10000,
+            },
         ]
         unique_detections = detections.copy()
 

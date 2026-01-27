@@ -19,9 +19,7 @@ class TestDeduplicateBoxes:
 
     def test_single_detection(self):
         """Test deduplication with single detection."""
-        detections = [
-            {"bbox": [0, 0, 100, 100], "confidence": 0.9, "class": "scratch"}
-        ]
+        detections = [{"bbox": [0, 0, 100, 100], "confidence": 0.9, "class": "scratch"}]
         result = deduplicate_boxes(detections)
         assert len(result) == 1
         assert result == detections

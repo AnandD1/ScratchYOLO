@@ -63,7 +63,7 @@ class TestGetClassName:
 class TestRunInference:
     """Test cases for YOLO inference."""
 
-    @patch('src.detection.torch.cuda.is_available')
+    @patch("src.detection.torch.cuda.is_available")
     def test_run_inference_empty_results(self, mock_cuda):
         """Test inference when model returns no detections."""
         mock_cuda.return_value = False
@@ -81,7 +81,7 @@ class TestRunInference:
         assert detections == []
         model.predict.assert_called_once()
 
-    @patch('src.detection.torch.cuda.is_available')
+    @patch("src.detection.torch.cuda.is_available")
     def test_run_inference_no_boxes(self, mock_cuda):
         """Test inference when result has no boxes."""
         mock_cuda.return_value = False
@@ -98,7 +98,7 @@ class TestRunInference:
 
         assert detections == []
 
-    @patch('src.detection.torch.cuda.is_available')
+    @patch("src.detection.torch.cuda.is_available")
     def test_run_inference_single_detection(self, mock_cuda):
         """Test inference with single detection."""
         mock_cuda.return_value = False
@@ -128,7 +128,7 @@ class TestRunInference:
         assert detections[0]["bbox"] == [10.0, 20.0, 110.0, 120.0]
         assert detections[0]["area"] == 10000.0
 
-    @patch('src.detection.torch.cuda.is_available')
+    @patch("src.detection.torch.cuda.is_available")
     def test_run_inference_multiple_detections(self, mock_cuda):
         """Test inference with multiple detections."""
         mock_cuda.return_value = False
@@ -162,7 +162,7 @@ class TestRunInference:
         assert detections[1]["id"] == 2
         assert detections[1]["class"] == "dent"
 
-    @patch('src.detection.torch.cuda.is_available')
+    @patch("src.detection.torch.cuda.is_available")
     def test_run_inference_uses_gpu_when_available(self, mock_cuda):
         """Test that inference uses GPU when available."""
         mock_cuda.return_value = True
@@ -177,7 +177,7 @@ class TestRunInference:
         call_kwargs = model.predict.call_args[1]
         assert call_kwargs["device"] == "0"
 
-    @patch('src.detection.torch.cuda.is_available')
+    @patch("src.detection.torch.cuda.is_available")
     def test_run_inference_uses_cpu_when_no_gpu(self, mock_cuda):
         """Test that inference uses CPU when GPU not available."""
         mock_cuda.return_value = False
@@ -192,7 +192,7 @@ class TestRunInference:
         call_kwargs = model.predict.call_args[1]
         assert call_kwargs["device"] == "cpu"
 
-    @patch('src.detection.torch.cuda.is_available')
+    @patch("src.detection.torch.cuda.is_available")
     def test_run_inference_respects_confidence_threshold(self, mock_cuda):
         """Test that confidence threshold is passed to model."""
         mock_cuda.return_value = False
@@ -208,7 +208,7 @@ class TestRunInference:
         call_kwargs = model.predict.call_args[1]
         assert call_kwargs["conf"] == conf_thresh
 
-    @patch('src.detection.torch.cuda.is_available')
+    @patch("src.detection.torch.cuda.is_available")
     def test_run_inference_calculates_area_correctly(self, mock_cuda):
         """Test that bounding box area is calculated correctly."""
         mock_cuda.return_value = False
@@ -231,7 +231,7 @@ class TestRunInference:
 
         assert detections[0]["area"] == 5000.0
 
-    @patch('src.detection.torch.cuda.is_available')
+    @patch("src.detection.torch.cuda.is_available")
     def test_run_inference_verbose_false(self, mock_cuda):
         """Test that verbose is set to False."""
         mock_cuda.return_value = False

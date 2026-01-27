@@ -9,6 +9,7 @@ import json
 # Import from src package
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.config import COLORS, MODEL_PATH, CONF_THRESHOLD, IOU_THRESHOLD
@@ -253,10 +254,7 @@ def main():
                 if not unique_dets:
                     st.info("No detections to display.")
                 else:
-                    min_conf_filter = st.slider(
-                        "Minimum confidence filter",
-                        0.0, 1.0, 0.0, 0.05
-                    )
+                    min_conf_filter = st.slider("Minimum confidence filter", 0.0, 1.0, 0.0, 0.05)
                     filtered = [d for d in unique_dets if d["confidence"] >= min_conf_filter]
                     df = create_detections_table(filtered)
                     st.dataframe(df, use_container_width=True, hide_index=True)
