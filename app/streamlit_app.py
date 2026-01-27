@@ -1,22 +1,23 @@
 """Streamlit application for ScratchYOLO."""
 
-import streamlit as st
-import cv2
-import numpy as np
-from PIL import Image
 import json
 
 # Import from src package
 import sys
 from pathlib import Path
 
+import cv2
+import numpy as np
+import streamlit as st
+from PIL import Image
+
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from src.config import COLORS, MODEL_PATH, CONF_THRESHOLD, IOU_THRESHOLD
-from src.detection import run_inference, deduplicate_boxes
+from src.config import COLORS, CONF_THRESHOLD, IOU_THRESHOLD, MODEL_PATH
+from src.detection import deduplicate_boxes, run_inference
+from src.reporting import create_detections_table, create_metrics_dashboard, create_report
+from src.utils import check_gpu, image_to_bytes, load_model_cached
 from src.visualization import draw_annotations
-from src.utils import check_gpu, load_model_cached, image_to_bytes
-from src.reporting import create_metrics_dashboard, create_detections_table, create_report
 
 
 def main():
