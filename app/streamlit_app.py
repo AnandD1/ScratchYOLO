@@ -94,6 +94,15 @@ def main():
         .stDownloadButton>button:hover {{
             background: rgba(154, 77, 135, 0.28);
         }}
+
+        /* Slider styling - change from red to white */
+        .stSlider > div[data-baseweb="slider"] > div > div {{
+            background-color: white;
+        }}
+
+        .stSlider > div[data-baseweb="slider"] > div > div > div {{
+            background-color: white;
+        }}
         </style>
         """,
         unsafe_allow_html=True,
