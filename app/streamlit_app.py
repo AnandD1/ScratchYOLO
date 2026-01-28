@@ -65,7 +65,7 @@ def main():
         .card {{
             background: rgba(37, 46, 138, 0.16);
             border: 1px solid rgba(247, 246, 247, 0.10);
-            border-radius: 14px;
+            border-radius: 18px;
             padding: 14px;
         }}
 
